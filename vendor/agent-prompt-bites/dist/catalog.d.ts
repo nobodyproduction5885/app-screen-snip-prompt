@@ -1,0 +1,12 @@
+import type { Catalog, CatalogBase } from "./types.ts";
+export declare const MAX_CATALOG_BYTES: number;
+export declare const MAX_ENTRIES = 512;
+export declare const MAX_TOKENS_PER_ENTRY = 16;
+export declare const MAX_CONFLICTS_PER_ENTRY = 32;
+export declare const MAX_EXPANSION_BYTES: number;
+export declare const MAX_METADATA_BYTES: number;
+export declare function catalogRevision(catalog: CatalogBase): string;
+export declare function normalizeCatalog(value: unknown): Catalog;
+export declare function parseCatalogJson(textValue: string): Catalog;
+export declare function loadCatalog(path: string): Promise<Catalog>;
+export declare function exportCatalog(catalog: Catalog): string;

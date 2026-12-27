@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "preset": {
+    "id": "dislike",
+    "slot": 1,
+    "label": "I don't like this",
+    "stamp": "I DON'T LIKE THIS"
+  },
+  "route": "feedback",
+  "origin": {
+    "kind": "screen-region",
+    "displayId": "7",
+    "userLabel": null,
+    "applicationVerified": false
+  },
+  "prompt": {
+    "catalog": {
+      "id": "synthetic-catalog",
+      "version": "0.1.0",
+      "revision": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "inputs": [
+      "~cf"
+    ],
+    "contributors": [
+      {
+        "inputToken": "~cf",
+        "id": "connector-first",
+        "version": "0.1.0",
+        "status": "active"
+      }
+    ],
+    "warnings": [],
+    "expansion": "Synthetic expansion for schema illustration only. No real user prompt."
+  },
+  "image": {
+    "crop": {
+      "width": 160,
+      "height": 100
+    },
+    "processed": {
+      "width": 340,
+      "height": 166
+    },
+    "metadataBorder": {
+      "present": true,
+      "width": 340,
+      "height": 66
+    }
+  }
+}

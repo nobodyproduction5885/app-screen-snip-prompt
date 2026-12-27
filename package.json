@@ -1,0 +1,74 @@
+{
+  "name": "@nobodyworld/app-screen-snip-prompt",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/main/main.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "verify:vendor": "node scripts/verify-vendor.mjs",
+    "typecheck": "npm run prepare:runtime && tsc -p tsconfig.main.check.json && tsc -p tsconfig.renderer.json && tsc -p tsconfig.test.json",
+    "test": "npm run verify:vendor && npm run embed:catalog && node --test test/presets.test.ts test/geometry.test.ts test/context.test.ts test/prompt-bites.test.ts test/quick-feedback.test.ts test/clipboard-item.test.ts test/routing-context-v2.test.ts test/metadata-border.test.ts test/renderer-embed.test.mjs test/prompt-catalog.test.ts test/portable-extraction.test.mjs test/tray-status.test.ts test/tray-icon.test.ts",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:renderer": "vite build",
+    "build": "npm run clean && npm run verify:vendor && npm run prepare:runtime && npm run build:main",
+    "validate": "npm run verify:vendor && npm run verify:acceptance-script && npm run typecheck && npm test && npm run build",
+    "start": "electron dist/main/main.js",
+    "package:win": "npm run build && electron-builder --win portable --x64 && npm run verify:package-layout",
+    "accept:windows": "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/windows-native-acceptance.ps1",
+    "checkpoint:native": "npm run validate && npm run package:win && npm run accept:windows",
+    "verify:acceptance-script": "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/verify-acceptance-script.ps1",
+    "verify:package-layout": "node scripts/verify-package-layout.mjs",
+    "embed:renderer": "node scripts/embed-renderer.mjs",
+    "prepare:renderer": "npm run build:renderer && npm run embed:renderer",
+    "embed:catalog": "node scripts/embed-prompt-catalog.mjs",
+    "prepare:runtime": "npm run prepare:renderer && npm run embed:catalog"
+  },
+  "dependencies": {
+    "@nobodyworld/agent-prompt-bites": "file:vendor/agent-prompt-bites",
+    "pngjs": "7.0.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.1",
+    "@types/pngjs": "6.0.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.1",
+    "electron": "44.5.1",
+    "electron-builder": "26.15.3",
+    "typescript": "5.9.3",
+    "vite": "8.3.2"
+  },
+  "build": {
+    "appId": "world.nobody.screen-snip-prompt",
+    "productName": "Screen Snip Prompt",
+    "asar": false,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/main/**/*",
+      "package.json"
+    ],
+    "portable": {
+      "unpackDirName": true
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Screen-Snip-Prompt-${version}-${arch}.${ext}"
+    }
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

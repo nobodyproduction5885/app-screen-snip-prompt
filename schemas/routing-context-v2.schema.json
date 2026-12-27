@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nobodyworld:app-screen-snip-prompt:routing-context:2",
+  "title": "Screen Snip Prompt image-first quick feedback routing context (candidate v2)",
+  "description": "Product-owned v2 candidate custom clipboard JSON. Describes user-selected stamp and honest unverified screen origin; not a public API or receiver authorization.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "preset": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+        },
+        "slot": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "stamp": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[A-Z0-9 .:_/'!?-]+$"
+        }
+      },
+      "required": [
+        "id",
+        "slot",
+        "label",
+        "stamp"
+      ]
+    },
+    "route": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96,
+      "pattern": "^[a-z0-9][a-z0-9._:/-]{0,95}$"
+    },
+    "prompt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "catalog": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "id",
+            "version",
+            "revision"
+          ]
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "contributors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "inputToken": {
+                "type": "string",
+                "minLength": 1
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "enum": [
+                  "active",
+                  "deprecated",
+                  "disabled"
+                ]
+              }
+            },
+            "required": [
+              "inputToken",
+              "id",
+              "version",
+              "status"
+            ]
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expansion": {
+          "type": "string",
+          "minLength": 0
+        }
+      },
+      "required": [
+        "catalog",
+        "inputs",
+        "contributors",
+        "warnings",
+        "expansion"
+      ]
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "crop": {
+          "$ref": "#/$defs/size"
+        },
+        "processed": {
+          "$ref": "#/$defs/size"
+        },
+        "metadataBorder": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "present": {
+              "type": "boolean"
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "present",
+            "width",
+            "height"
+          ]
+        }
+      },
+      "required": [
+        "crop",
+        "processed",
+        "metadataBorder"
+      ]
+    },
+    "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "screen-region"
+        },
+        "displayId": {
+          "type": "string",
+          "pattern": "^-?[0-9]{1,20}$"
+        },
+        "userLabel": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 48,
+          "pattern": "^[a-zA-Z0-9 .:_/'!?-]*$"
+        },
+        "applicationVerified": {
+          "const": false
+        }
+      },
+      "required": [
+        "kind",
+        "displayId",
+        "userLabel",
+        "applicationVerified"
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "preset",
+    "route",
+    "origin",
+    "prompt",
+    "image"
+  ],
+  "$defs": {
+    "size": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "nobodyworld-development",
+  "version": "0.1.0",
+  "entries": [
+    {
+      "id": "connector-first",
+      "version": "0.1.0",
+      "status": "active",
+      "tokens": ["connector-first", "~cf"],
+      "description": "Prefer connected repository inspection and safe remote work before requesting local execution.",
+      "expansion": "Inspect the repository through the connected GitHub surface first. Complete all safe remote inspection, issue, branch, documentation, and pull-request work there before requesting local execution. Reserve local commands for evidence or operations that genuinely require the owner host.",
+      "conflicts": [],
+      "metadata": {"category": "development", "scope": "repository"}
+    },
+    {
+      "id": "exact-head",
+      "version": "0.1.0",
+      "status": "active",
+      "tokens": ["exact-head", "~eh"],
+      "description": "Bind qualification evidence to an exact candidate commit.",
+      "expansion": "Before qualification, pin the exact candidate commit and verify a clean worktree. Treat evidence as valid only for that exact source identity; if the candidate changes, discard the prior qualification as final proof and rerun the required gate.",
+      "conflicts": [],
+      "metadata": {"category": "development", "scope": "qualification"}
+    },
+    {
+      "id": "repo-preflight",
+      "version": "0.1.0",
+      "status": "active",
+      "tokens": ["repo-preflight", "~rp"],
+      "description": "Require a clean, synchronized repository state before local branch work.",
+      "expansion": "Before repository-local work: enter the exact repository, stop on a dirty worktree, fetch and prune origin, switch to the intended branch, fast-forward pull that branch, then print the short status and exact HEAD before continuing.",
+      "conflicts": [],
+      "metadata": {"category": "development", "scope": "repository"}
+    }
+  ]
+}

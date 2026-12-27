@@ -1,0 +1,14 @@
+{
+  "name": "@nobodyworld/agent-prompt-bites",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "prompt-bites": "./dist/cli.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {},
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE"
+}
