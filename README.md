@@ -1,28 +1,37 @@
 # Screen Snip Prompt
 
+**Developer tool** · Source under review
+
 Pair a screen capture with a prompt for a visual task.
 
-## Source overview
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-The workspace includes `src/`, `test/`, `schemas/`, `examples/`.
+## Try a small example
 
-See `package.json` for dependencies and toolchain settings.
+Start with [`examples/routing-context-v2.synthetic.json`](examples/routing-context-v2.synthetic.json).
 
-This source snapshot is under review. Some assets, datasets and local configuration may be absent. The checks below cover selected components. Full runtime behavior remains unverified.
+Pair a synthetic image with a harmless prompt. Verify the selected destination and check the resulting clipboard formats. Clear the test data afterwards.
 
-## Local data
+## Scope and data
 
-Keep personal workspaces, browser profiles, credentials, backups and exports outside this checkout. Use fictional test inputs. Review changes in a separate copy before sharing. Ignore rules cannot protect tracked files.
+This tool can write captures to the clipboard. Use a test image free of personal data and expect the current clipboard contents to change.
 
-## Local packages
+Use fictional inputs in a separate workspace. Keep credentials, personal data, exports and backups outside the checkout.
 
-Run node scripts/verify-vendor.mjs before installing. The included packages use local file dependencies. No organization registry token is required for them. Use the declared package manager for other dependencies.
+## Check the source
 
+Use Node 24.18 or a compatible later 24.x release and npm. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
 
-## Source checks
+```sh
+node scripts/verify-vendor.mjs
+npm ci --ignore-scripts
+npm run build
+```
 
-- Selected checks completed on Windows with Node 24. See the package scripts for available commands.
+Check the included catalog before preparing the renderer. Use a temporary screenshot with no private content.
+
+These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
 ## License
 
-Source-available evaluation. See the root license file for the applicable terms. Third-party material retains its own terms.
+[Source-available evaluation](LICENSE) applies to the original project material. Third-party components retain their own terms.
