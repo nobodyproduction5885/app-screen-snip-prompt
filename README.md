@@ -20,7 +20,7 @@ Use fictional inputs in a separate workspace. Keep credentials, personal data, e
 
 ## Check the source
 
-Use Node 24.18 or a compatible later 24.x release and npm. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
+Use Node 24.18 or a compatible later 24.x release and npm. See [package scripts](package.json) for the full command list. Start in a clean checkout at the repository root.
 
 ```sh
 node scripts/verify-vendor.mjs
@@ -29,6 +29,8 @@ npm run build
 ```
 
 Check the included catalog before preparing the renderer. Use a temporary screenshot with no private content.
+
+Use `npm test` for the included checks with synthetic examples. The `validate` command also expects a PowerShell verifier absent from this checkout. Leave native acceptance pending until that verifier is available. Avoid running the capture workflow against a real desktop during source review.
 
 These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
